@@ -56,4 +56,24 @@ func TestMovefile(t *testing.T) {
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
+	got, err := os.ReadFile(filepath.Join(tmpDir, "destFolder", "old.txt"))
+	if err != nil {
+		t.Fatal("could not read file", err)
+	}
+	if string(got) != "data" {
+		t.Fatal("not same", string(got))
+	}
+}
+
+func TestUploadFile(t *testing.T) {
+	tmpDir := t.TempDir()
+
+	origMockDirPath := mockDirPath
+	mockDirPath = tmpDir
+	defer func() { mockDirPath = origMockDirPath }()
+
+	f, _ := os.CreateTemp(tmpDir, "mock")
+	f.Close()
+	f.Name() //delete afterwards
+
 }
