@@ -8,8 +8,8 @@ services:
       POSTGRES_DB: fileserver
     ports:
       - "5432:5432"
-    #volumes:
-     # - fileserver_postgres_data:/var/lib/postgresql
+    volumes:
+      - fileserver_postgres_data:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 2s
@@ -41,9 +41,11 @@ services:
     build: ./frontend
     restart: on-failure
     ports:
-      - "3000:3000"
+      - "3000:80"  # Host 3000 -> nginx im Container (Port 80)
       
-#volumes:
- # fileserver_postgres_data:
-   # external: true
-    #name: fcd96faaac4e4644434af649036bc793b665207f0c7f0a7ea8ec162056197439
+volumes:
+  fileserver_postgres_data:
+    external: true
+    name: f0998f8dd389cb9b3c8cdb44f2d89704db23d5ff761067e468623a2879b15a9f
+
+    
