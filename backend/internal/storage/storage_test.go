@@ -76,4 +76,9 @@ func TestUploadFile(t *testing.T) {
 	f.Close()
 	f.Name() //delete afterwards
 
+	/*
+		 	var body bytes.Buffer
+			w := multipart.NewWriter(&body)
+			part, _ := w.CreateFormFile("file", "test.txt")
+	*/
 }

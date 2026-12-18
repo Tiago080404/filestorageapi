@@ -6,7 +6,7 @@ let username = ref("");
 let password = ref("");
 
 const login = async () => {
-  const response = await fetch(`${import.meta.env.VITE_API_URL}api/login`, {
+  const response = await fetch(`${import.meta.env.VITE_API_URL}/api/login`, {
     method: "POST",
     body: JSON.stringify({
       username: username.value,
@@ -15,7 +15,9 @@ const login = async () => {
     credentials: "include",
   });
 
+  const body = await response.text();
   if (!response.ok) {
+    console.log(response.status,body)
     return;
   }
   router.push("/")

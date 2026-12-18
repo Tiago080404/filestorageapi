@@ -105,7 +105,6 @@ func Authenticate(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusForbidden)
 		return
 	}
-
 	cookie := http.Cookie{
 		Name:     "auth",
 		Value:    token,
@@ -114,7 +113,8 @@ func Authenticate(w http.ResponseWriter, r *http.Request) {
 		HttpOnly: true,
 		Secure:   r.URL.Scheme == "https",
 		SameSite: http.SameSiteLaxMode,
-		Domain:   "localhost",
+		//Domain:   "localhost",
+		//domain not used for prod
 	}
 	http.SetCookie(w, &cookie)
 	w.WriteHeader(http.StatusOK)
@@ -216,15 +216,30 @@ func ListFolder(w http.ResponseWriter, r *http.Request) {
 
 func OpenFile(w http.ResponseWriter, r *http.Request) {
 	fileToOpen := r.PathValue("file")
+	basePath := "/home/tiago/fileservertest"
+	realPath := filepath.Join(basePath, fileToOpen)
 
-	openedFile, err := storage.OpenFile(fileToOpen)
+	file, err := os.Open(realPath)
 	if err != nil {
-		w.WriteHeader(http.StatusBadRequest)
+		http.Error(w, "file unavailable", http.StatusInternalServerError)
 		return
 	}
 
-	w.WriteHeader(http.StatusOK)
-	w.Write(openedFile)
+	defer file.Close()
+
+	info, err := file.Stat()
+	if err != nil {
+		http.Error(w, "file unavailable", http.StatusInternalServerError)
+		return
+	}
+
+	http.ServeContent(w, r, filepath.Base(fileToOpen), info.ModTime(), file)
+
+	/* openedFile, err := storage.OpenFile(fileToOpen) */
+	/* if err != nil { */
+	/* 	w.WriteHeader(http.StatusBadRequest) */
+	/* 	return */
+	/* } */
 }
 
 func PreviewFile(w http.ResponseWriter, r *http.Request) {

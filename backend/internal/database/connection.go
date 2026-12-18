@@ -31,7 +31,7 @@ func getEnvOrDefault(key, fallback string) string {
 
 func Conn() error {
 	password = os.Getenv("PGPASSWORD")
-	connOptions := fmt.Sprintf("host=%s user=postgres port=%d password=%s sslmode=disable", host, port, password)
+	connOptions := fmt.Sprintf("host=%s user=postgres port=%d password=%s dbname=%s sslmode=disable", host, port, password, dbname)
 
 	db, err := sql.Open("postgres", connOptions)
 	if err != nil {

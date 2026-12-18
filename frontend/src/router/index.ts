@@ -14,7 +14,7 @@ export const router = createRouter({
 
 router.beforeEach(async function (to) {
   try {
-    const response = await fetch(`${import.meta.env.VITE_API_URL}api/me`, {
+    const response = await fetch(`${import.meta.env.VITE_API_URL}/api/me`, {
       credentials: "include",
     });
     const loggedIn = response.ok;

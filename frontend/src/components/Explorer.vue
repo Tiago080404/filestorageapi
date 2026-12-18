@@ -3,6 +3,7 @@ import { computed, onMounted, ref } from "vue";
 import Datadisplayer from "./Datadisplayer.vue";
 import FileUploader from "./FileUploader.vue";
 import Navbar from "./Navbar.vue";
+import Topbar from "./Topbar.vue";
 
 interface DirData {
   name: string;
@@ -34,7 +35,7 @@ const getData = async () => {
     //credentials: "include",
   });
   dirs.value = await response.json();
-  getOnlyFiles()
+  getOnlyFiles();
 };
 
 const getDir = async (path: string) => {
@@ -163,8 +164,8 @@ const goFolder = async () => {
     </nav>
   </div>
 
-  <div class="flex flex-row flex-wrap gap-4">
-    <div class="flex flex-col items-center justify-center"></div>
+  <Topbar :folder-path="currentPath" @upload="fileAdd = true"></Topbar>
+  <div class="flex flex-row flex-wrap gap-4 pt-20">
     <div v-for="data in dirs" class="flex flex-col items-center justify-center">
       <img
         @click="getDir(data.path)"
